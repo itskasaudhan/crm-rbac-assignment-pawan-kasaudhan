@@ -71,3 +71,17 @@ export const assignLead = async (req, res) => {
   );
   lead ? res.json(lead) : notFound(res);
 };
+const csvCell = (value) => {
+  let text = String(value ?? "");
+  if (/^[=+\-@\t\r]/.test(text)) text = "'" + text; // stops Excel running it as a formula
+  return `"${text.replace(/"/g, '""')}"`;
+};
+
+export const exportLeads = async (req, res) => {
+  const leads = await Lead.find(scope(req.user)).populate("assignedTo", "name");
+  const rows = [
+    ["Name", "Email", "Phone", "Status", "Assigned To"],
+    ...leads.map((l) => [l.name, l.email, l.phone, l.status, l.assignedTo?.name]),
+  ];
+  res.attachment("leads.csv").send(rows.map((r) => r.map(csvCell).join(",")).join("\r\n"));
+};

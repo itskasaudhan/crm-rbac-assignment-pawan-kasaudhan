@@ -7,6 +7,7 @@ const router = Router();
 router.use(auth);
 
 router.get("/", can("canView"), c.getLeads);
+router.get("/export", can("canExport"), c.exportLeads);
 router.get("/:id", can("canView"), c.getLead);
 router.post("/", can("canCreate"), c.createLead);
 router.patch("/:id", can("canEdit"), c.updateLead);
