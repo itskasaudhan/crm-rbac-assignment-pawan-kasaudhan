@@ -6,6 +6,7 @@ import { connectDB } from "./config/db.js";
 import authRoutes from "./routes/auth.js";
 import leadRoutes from "./routes/leads.js";
 import templateRoutes from "./routes/templates.js";
+import userRoutes from "./routes/users.js";
 
 const app = express();
 
@@ -16,6 +17,7 @@ app.use(cookieParser());
 app.use("/api/auth", authRoutes);
 app.use("/api/leads", leadRoutes);
 app.use("/api/templates", templateRoutes);
+app.use("/api/users", userRoutes);
 
 app.get("/api/health", (req, res) => res.json({ ok: true }));
 
