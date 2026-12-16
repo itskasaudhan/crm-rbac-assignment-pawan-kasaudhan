@@ -8,6 +8,7 @@ router.use(auth);
 
 router.get("/", can("canView"), c.getLeads);
 router.get("/export", can("canExport"), c.exportLeads);
+router.get("/assignees", can("canAssign"), c.getAssignees);
 router.get("/:id", can("canView"), c.getLead);
 router.post("/", can("canCreate"), c.createLead);
 router.patch("/:id", can("canEdit"), c.updateLead);

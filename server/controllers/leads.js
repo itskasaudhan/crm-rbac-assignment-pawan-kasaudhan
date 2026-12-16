@@ -85,3 +85,6 @@ export const exportLeads = async (req, res) => {
   ];
   res.attachment("leads.csv").send(rows.map((r) => r.map(csvCell).join(",")).join("\r\n"));
 };
+export const getAssignees = async (req, res) => {
+  res.json(await User.find({ orgId: req.user.orgId }).select("name"));
+};
